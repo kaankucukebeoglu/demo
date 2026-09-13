@@ -18,4 +18,25 @@ public class CustomerController {
         return customerRepository.findAll();
     }
 
+    @GetMapping("/musteriler/{id}")
+    public Customer tekMusteriGetir(@PathVariable Long id) {
+        return customerRepository.findById(id).orElse(null);
+    }
+
+    @PutMapping("/musteriler/{id}")
+    public Customer musteriGuncelle(@PathVariable Long id, @RequestBody Customer yeniBilgi) {
+        Customer musteri = customerRepository.findById(id).orElse(null);
+        if (musteri != null) {
+            musteri.setName(yeniBilgi.getName());
+            musteri.setEmail(yeniBilgi.getEmail());
+            return customerRepository.save(musteri);
+        }
+        return null;
+    }
+
+    @DeleteMapping("/musteriler/{id}")
+    public String musteriSil(@PathVariable Long id) {
+        customerRepository.deleteById(id);
+        return "Müşteri silindi: " + id;
+    }
 }
